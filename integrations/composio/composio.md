@@ -19,6 +19,8 @@ An AI agent reviewing equipment readings can turn an exception into a mobile ale
 
 Typical use cases include paging maintenance when equipment readings exceed a threshold, handing off an after-hours service outage with a summary of the agent's findings, and checking whether a responder has acknowledged an alert.
 
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/gRr5rFwrRz8?si=VmfwRJxo-ourbfyZ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 ## Prerequisites
 
 * A Composio account and a **Platform** project with access to **Toolkits** and **Playground**.
