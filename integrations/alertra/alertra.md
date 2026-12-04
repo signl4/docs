@@ -3,10 +3,10 @@ title: Alertra
 title_category: Alertra + SIGNL4 Integration
 parent: Integrations
 description: Integrate Alertra with SIGNL4 for mobile alerting, on-call scheduling, acknowledgements and automated escalation.
-permalink: /integrations/alerta/
+permalink: /integrations/alertra/
 redirect_from:
-  - /integrations/alerta/alerta.html
-  - /integrations/alerta/alerta
+  - /integrations/alertra/alertra.html
+  - /integrations/alertra/alertra
 ---
 
 # SIGNL4 Integration with Alertra
