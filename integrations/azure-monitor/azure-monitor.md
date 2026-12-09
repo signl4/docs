@@ -86,9 +86,9 @@ The service principal now has access to your Azure Monitor alerts.
 
 #### 4. Configure the SIGNL4 Azure Monitor Connector
 
-In your SIGNL4 team portal:
+In your SIGNL4 portal:
 
-1. Go to **Apps** → Add the **Azure Monitor** connector.
+1. Go to **Integrations** → **Gallery** and add the **Microsoft Azure Monitor** connector.
 2. Enter the following values:
    - **Subscription ID** → ID of the Azure subscription you assigned the role to
    - **Tenant ID** → Directory (tenant) ID from step 1
