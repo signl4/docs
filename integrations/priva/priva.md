@@ -43,38 +43,79 @@ With [SIGNL4](https://www.signl4.com/), an alarm can reach the technician on dut
 
 ### Option 2: Webhook
 
-Priva's Building Automation Notification API sends HTTP callbacks for subscribed sites and alarm groups. An HTTPS receiver, such as an Azure Function or a workflow with an HTTP trigger, can handle Priva's callback requirements and turn each relevant event into a SIGNL4 request. For registration and callback details, see the [Priva API portal](https://apiportal.priva.com/).
+Priva's Building Automation Notification API sends HTTP callbacks for subscribed sites and alarm groups. An HTTPS receiver, such as an SIGNL4, can handle Priva's callback reqzest and triger a mobile alert. For registration and callback details, see the [Priva API portal](https://apiportal.priva.com/).
 
 1. Deploy an HTTPS receiver and configure it to handle callback validation and authentication according to the Priva API documentation.
 2. In the Priva Notification API, register the receiver URL and subscribe it to the sites and alarm groups you want to monitor.
-3. Trigger a test alarm and inspect the callback. Map the alarm description, site, and other available details to SIGNL4. If you want automatic resolution, identify a stable alarm identifier shared by activation and clear callbacks. Include the site identifier in the correlation value if the alarm ID is only unique within a site.
+3. Trigger a test alarm and inspect the callback. Map the alarm description, site, and other available details to SIGNL4.
 4. Configure the receiver to send an HTTP POST with `Content-Type: application/json` to your team webhook. Store the webhook URL as a secret in the receiver. See [SIGNL4 Webhook Integration](https://docs.signl4.com/integrations/webhook/).
 
-   ```text
-   https://connect.signl4.com/webhook/{teamSecret}
-   ```
+```text
+https://connect.signl4.com/webhook/{teamSecret}
+```
+
+Replace `{teamSecret}` with your SIGNL4 team or integration secret.
+
+If you want automatic resolution, you can specify the ID and status parameters in the SIGNL4 webhook URL. You can find more information in the [SIGNL4 webhook documentation](https://docs.signl4.com/integrations/webhook/).
+
+The URL will then look like this:
+
+```text
+https://connect.signl4.com/webhook/{teamSecret}?ExtIdParam=alarmCase.id&ExtStatusParam=alarmCase.active&ResolvedStatus=false
+```
+Again, replace `{teamSecret}` with your SIGNL4 team or integration secret.
 
 For an alarm activation, the receiver could send this JSON to SIGNL4. The example uses illustrative values and the SIGNL4 field names.
 
 ```json
 {
-  "Title": "Priva: Air-handling unit fault",
-  "Message": "AHU-02 reported a supply fan fault at West Campus.",
-  "Site": "West Campus",
-  "Equipment": "AHU-02",
-  "X-S4-ExternalID": "west-campus:ahu-02-supply-fan-fault",
-  "X-S4-Status": "new"
+  "updateType": 2,
+  "friendlyName": "Greenhouse Alert",
+  "alarmCase": {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "alarmId": "00000000-0000-0000-0000-000000000000",
+    "siteId": "00000000-0000-0000-0000-000000000000",
+    "siteName": "Priva Building Demo project Greenhouse",
+    "alarmType": 1001,
+    "description": "High urgent Circ. pump",
+    "severity": 2,
+    "active": true,
+    "state": 1,
+    "activatedCount": 8,
+    "deactivatedCount": 7,
+    "lastUpdated": "2026-12-09T14:42:37Z",
+    "path": "Main Building/Basement/General/Alarms generation",
+    "properties": {
+      "groups": "High Urgent",
+      "pointreference": "100-HIGH-CP1",
+      "status": "Fail.",
+      "...": "more fields"
+    },
+    "events": [
+      {
+        "timestamp": "2026-12-09T14:42:37Z",
+        "active": true,
+        "addedBy": 1
+      },
+      {
+        "timestamp": "2026-12-09T14:41:27Z",
+        "active": false,
+        "addedBy": 1
+      },
+      "... ganze Vorgeschichte (15 Einträge)"
+    ],
+    "navigationTargets": [
+      {
+        "category": "Operator",
+        "target": "https://operator.priva.com/scheme/00000000-0000-0000-0000-000000000000/p00000/module00"
+      }
+    ],
+    "userStates": "[...]"
+  }
 }
 ```
 
-If Priva delivers a clear callback for the same alarm and the receiver can match it to the same external ID, send the following payload to resolve the SIGNL4 alert.
-
-```json
-{
-  "X-S4-ExternalID": "west-campus:ahu-02-supply-fan-fault",
-  "X-S4-Status": "resolved"
-}
-```
+If Priva sents and event with `alarmCase.active: false` the alert for the same ID (`alarmCase.id`) gets automatically closed in SIGNL4.
 
 ![Example SIGNL4 IoT alert](https://docs.signl4.com/assets/images/signl4-iot.png)
 
