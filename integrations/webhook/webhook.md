@@ -104,7 +104,21 @@ To control your alert title and message you can use parameter names like "subjec
 
 ### URL Query Parameters
 
-You can also add query parameters which are each documented below. They are used to correlate the status of events in your 3rd party system with the alert status in SIGNL4. You are thereby able to define when an event, sent to the webhook, should acknowledge or resolve a alert that it has triggered earlier. An example is: https://connect.signl4.com/webhook/teamssecret?ExtIdParam=Id&ExtStatusParam=Status&ResolvedStatus=UP&AckStatus=PENDING
+Use these query parameters to match incoming events to existing SIGNL4 alerts and acknowledge or resolve them based on the status in your system.
+
+- `ExtIdParam` specifies the payload field containing the event ID used to match the alert.
+- `ExtStatusParam` specifies the payload field containing the event status.
+- `ResolvedStatus` specifies the status value that resolves the alert.
+- `AckStatus` specifies the status value that acknowledges the alert.
+
+For nested JSON fields, use dot notation in `ExtIdParam` or `ExtStatusParam`, for example `level1.level2`.
+
+Example:
+```text
+https://connect.signl4.com/webhook/teamsecret?ExtIdParam=Id&ExtStatusParam=Status&ResolvedStatus=UP&AckStatus=PENDING
+```
+
+### Custom Payload
 
 You can use your own JSON parameters as appropriate, e.g. HostName, SensorId, etc. SIGNL4 will try to display them in a nice format. 
 
