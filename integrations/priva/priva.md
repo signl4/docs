@@ -25,6 +25,8 @@ With [SIGNL4](https://www.signl4.com/), an alarm can reach the technician on dut
 * **Email:** A Priva user who receives alarm emails for the site, access to configure mail forwarding, and the SIGNL4 team's email address.
 * **Webhook:** Access to Priva's Building Automation Notification API, permission to register a callback and subscribe to the relevant sites and alarm groups, and an HTTPS endpoint to receive the callbacks. See [Priva Building Automation API services](https://support.priva.com/hc/en-us/articles/11886166906396-What-are-Building-Automation-API-services).
 
+> When you map the event ID and status using webhook URL query parameters, SIGNL4 processes the mapping without adding X-S4-ExternalID or X-S4-Status to the event details. In ExtIdParam and ExtStatusParam, use the exact field path and capitalization from the original JSON payload, such as alarmCase.id even if SIGNL4 displays it as Alarmcase.Id.
+
 ![Priva Notification Center](priva-notification-center.png)
 
 ## How to Integrate
