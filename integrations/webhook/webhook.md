@@ -118,6 +118,8 @@ Example:
 https://connect.signl4.com/webhook/teamsecret?ExtIdParam=Id&ExtStatusParam=Status&ResolvedStatus=UP&AckStatus=PENDING
 ```
 
+> When you map the event ID and status using webhook URL query parameters, SIGNL4 processes the mapping without adding X-S4-ExternalID or X-S4-Status to the event details. In ExtIdParam and ExtStatusParam, use the exact field path and capitalization from the original JSON payload, such as alarmCase.id even if SIGNL4 displays it as Alarmcase.Id.
+
 ### Custom Payload
 
 You can use your own JSON parameters as appropriate, e.g. HostName, SensorId, etc. SIGNL4 will try to display them in a nice format. 
